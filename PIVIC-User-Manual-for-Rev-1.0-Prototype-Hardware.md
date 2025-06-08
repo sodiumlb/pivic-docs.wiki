@@ -20,11 +20,15 @@ PIVIC is a device replacement for the MOS 6560 and 6561 VIC-I custom ICs used by
 ### Compatibility
 
 ### Rev 1.0 Erratas
+* CVBS resistor ladder DAC mapping to GPIO is reversed. Work around in firmware
+* Audio output circuit is not compatible VIC-20 audio circiut. Bodge workaround exists.
 
 ### Hardware Limitiations
 * Paddle support is missing
 * Lightpen support is missing
 * Only the VIC-20 used clock output is driven
+* CVBS output is directly synthesized on the Luma pin. Chroma is not connected.
+
 
 ### Firmware Limitiations
 * DVI output is limited to 640x480 at ca 75Hz.
@@ -60,7 +64,7 @@ Configuration changes are made by accessing the PIVIC internal monitor program t
 ## Installation
 
 ### Power
-The Rev 1.0 hardware can be powered from both the VCC pin and over USB from a host. This is needed for operation when installed in a computer and for updating firmware alone. 
+The Rev 1.0 hardware can be powered from both the VCC pin and over USB from a host. This is needed for operation when installed in a computer and for updating firmware when PIVIC is out of circuit. 
 Powering over USB when installed is not recommended and could be dangerous.
 Rev 1.0 hardware has a diode to make sure power does not flow from VCC to USB, but it will flow from USB to VCC. This basically powers over USB the computer the PIVIC is installed in, which is not good as the VIC-20 can draw a lot of 5V power - over 800mA without periferal devices.  
 Even if the host PC can provide the current, the PIVIC diode will become very hot and the increased voltage drop results in unreliable operation of the VIC-20.
