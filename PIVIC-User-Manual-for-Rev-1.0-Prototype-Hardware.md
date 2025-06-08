@@ -1,0 +1,54 @@
+# Before you proceed
+> This user manual only applies to Rev 1.0 prototype hardware. This hardware is only used by firmware developers and a very limited number of testers. 
+
+> The Rev 1.0 prototype hardware has erratas and limitations that require particular care by the user to avoid damage to equipment.
+
+> Read and understand this User Manual before attempting to install PIVIC
+
+> The manual describes using PIVIC with VIC-20 computers only. 
+
+## PIVIC Device Overview
+PIVIC is a device replacement for the MOS 6560 and 6561 VIC-I custom ICs used by Commodore in the VIC-20 family of 8-bit computers. It aims to be a low production cost, drop-in replacement with some modern conveniences. PIVIC is part of the OCULA/PIVIC twins project that also targets the Tangerine Oric family of computers and with a replacement for their custom ULA.
+
+### Feature Details
+* 
+
+### Compatibility
+
+### Rev 1.0 Erratas
+
+### Limitiations
+
+## PIVIC Firmware Update
+> In-device firmware upgrade has not been implemented yet. Normal "Pico style" upgrade is used untill that eventually has been implemented.
+
+PIVIC Firmware is provided as a .UF2 file. No special tools or software are needed to update the PIVIC Firmware - connect PIVIC to a computer via USB, and drag the .UF2 file to the PIVIC USB storage device that appears:
+1. Remove PIVIC from the VIC-20
+2. Connect the USB-C cable to the computer first
+3. Hold down the PIVIC BOOTSEL button (there is only one button)
+4. Connect PIVIC to the USB-C cable
+5. Release the PIVIC Firmware button
+6. PIVIC shows as a USB storage device on the computer. Mount it with your operating system if necessary.
+7. On the computer, copy the .UF2 file to the mounted storage device
+Wait until the drive becomes disconnected from the computer, or 10 seconds
+8. Disconnect the cable, re-install PIVIC in the VIC-20
+
+> **Note** User Files cannot be installed through the virtual USB storage device, as above for the PIVIC Firmware update. 
+
+Project released firmwares can be downloaded from [https://github.com/sodiumlb/ocula-pivic-firmware/releases](https://github.com/sodiumlb/ocula-pivic-firmware/releases)
+> Firmware project may not be public yet
+
+## Configuration
+
+### Accessing the monitor program
+
+## Installation
+
+### VIC-I Socket
+
+### DVI
+
+### USB
+
+### DVI VIC-20 Case Adapter
+
