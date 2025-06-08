@@ -11,10 +11,10 @@
 PIVIC is a device replacement for the MOS 6560 and 6561 VIC-I custom ICs used by Commodore in the VIC-20 family of 8-bit computers. It aims to be a low production cost, drop-in replacement with some modern conveniences. PIVIC is part of the OCULA/PIVIC twins project that also targets the Tangerine Oric family of computers and with the OCULA replacement device for the Oric custom ULA.
 
 ### Feature Details
-* Supports NTSC 6560 emulation mode
-* Supports PAL 6561 emulation mode
+* NTSC 6560 emulation mode
+* PAL 6561 emulation mode
 * CVBS composite analogue video ouput
-* DVI digital video output (640x480 @ 75Hz)
+* Simultanious DVI digital video output (640x480 @ 75Hz)
 * Mono analogue audio output
 
 ### Compatibility
@@ -22,8 +22,13 @@ PIVIC is a device replacement for the MOS 6560 and 6561 VIC-I custom ICs used by
 ### Rev 1.0 Erratas
 
 ### Hardware Limitiations
+* Paddle support is missing
+* Lightpen support is missing
+* Only the VIC-20 used clock output is driven
 
 ### Firmware Limitiations
+* DVI output is limited to 640x480 at ca 75Hz.
+* DVI colour space is limted RGB332
 
 ## PIVIC Firmware Update
 > In-device firmware upgrade has not been implemented yet. Normal "Pico style" upgrade is used untill that eventually has been implemented.
@@ -45,15 +50,26 @@ Project released firmwares can be downloaded from [https://github.com/sodiumlb/o
 > Firmware project may not be public yet
 
 ## Configuration
-> In-device configuration has not been implemented yet. Configuration changes are made by accessing the PIVIC internal monitor program through USB from a host computer.
+> In-device configuration has not been implemented yet. 
+
+Configuration changes are made by accessing the PIVIC internal monitor program through USB from a host computer.
 
 ### Accessing the monitor program
 
+
 ## Installation
+
+### Power
+The Rev 1.0 hardware can be powered from both the VCC pin and over USB from a host. This is needed for operation when installed in a computer and for updating firmware alone. 
+Powering over USB when installed is not recommended and could be dangerous.
+Rev 1.0 hardware has a diode to make sure power does not flow from VCC to USB, but it will flow from USB to VCC. This basically powers over USB the computer the PIVIC is installed in, which is not good as the VIC-20 can draw a lot of 5V power - over 800mA without periferal devices.  
+Even if the host PC can provide the current, the PIVIC diode will become very hot and the increased voltage drop results in unreliable operation of the VIC-20.
 
 ### VIC-I Socket
 
 ### DVI
+> Rev 1.0 hardware has a design weakness where wrong installation of the FFC cable will short 5V to ground. Take care when connecting the FFC cable to both PIVIC and the DVI adapter board.
+The FFC cable MUST be installed with the silver cable pads facing DOWN in the sockets at both ends of the cable. 
 
 ### USB
 
