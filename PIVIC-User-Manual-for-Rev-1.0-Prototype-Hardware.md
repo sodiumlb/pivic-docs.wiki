@@ -8,16 +8,22 @@
 > The manual describes using PIVIC with VIC-20 computers only. 
 
 ## PIVIC Device Overview
-PIVIC is a device replacement for the MOS 6560 and 6561 VIC-I custom ICs used by Commodore in the VIC-20 family of 8-bit computers. It aims to be a low production cost, drop-in replacement with some modern conveniences. PIVIC is part of the OCULA/PIVIC twins project that also targets the Tangerine Oric family of computers and with a replacement for their custom ULA.
+PIVIC is a device replacement for the MOS 6560 and 6561 VIC-I custom ICs used by Commodore in the VIC-20 family of 8-bit computers. It aims to be a low production cost, drop-in replacement with some modern conveniences. PIVIC is part of the OCULA/PIVIC twins project that also targets the Tangerine Oric family of computers and with the OCULA replacement device for the Oric custom ULA.
 
 ### Feature Details
-* 
+* Supports NTSC 6560 emulation mode
+* Supports PAL 6561 emulation mode
+* CVBS composite analogue video ouput
+* DVI digital video output (640x480 @ 75Hz)
+* Mono analogue audio output
 
 ### Compatibility
 
 ### Rev 1.0 Erratas
 
-### Limitiations
+### Hardware Limitiations
+
+### Firmware Limitiations
 
 ## PIVIC Firmware Update
 > In-device firmware upgrade has not been implemented yet. Normal "Pico style" upgrade is used untill that eventually has been implemented.
@@ -33,12 +39,13 @@ PIVIC Firmware is provided as a .UF2 file. No special tools or software are need
 Wait until the drive becomes disconnected from the computer, or 10 seconds
 8. Disconnect the cable, re-install PIVIC in the VIC-20
 
-> **Note** User Files cannot be installed through the virtual USB storage device, as above for the PIVIC Firmware update. 
+> **Note** User Files cannot be installed through the virtual USB storage device, it is only for Firmware update. 
 
 Project released firmwares can be downloaded from [https://github.com/sodiumlb/ocula-pivic-firmware/releases](https://github.com/sodiumlb/ocula-pivic-firmware/releases)
 > Firmware project may not be public yet
 
 ## Configuration
+> In-device configuration has not been implemented yet. Configuration changes are made by accessing the PIVIC internal monitor program through USB from a host computer.
 
 ### Accessing the monitor program
 
@@ -51,4 +58,7 @@ Project released firmwares can be downloaded from [https://github.com/sodiumlb/o
 ### USB
 
 ### DVI VIC-20 Case Adapter
+
+## Quirk Support
+The MOS 6560/6561 have interesting corner cases that need special handling to emulate. Here are particular quirks that have been replicated or rejected.
 
