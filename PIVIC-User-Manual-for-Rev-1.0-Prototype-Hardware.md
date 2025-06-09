@@ -10,6 +10,8 @@
 ## PIVIC Device Overview
 PIVIC is a device replacement for the MOS 6560 and 6561 VIC-I custom ICs used by Commodore in the VIC-20 family of 8-bit computers. It aims to be a low production cost, drop-in replacement with some modern conveniences. PIVIC is part of the OCULA/PIVIC twins project that also targets the Tangerine Oric family of computers and with the OCULA replacement device for the Oric custom ULA.
 
+![PIVIC PCB with annotation](https://github.com/sodiumlb/pivic-docs/blob/main/docs/images/pivic_device_overview_annotated.jpg)
+
 ### Feature Details
 * NTSC 6560 emulation mode
 * PAL 6561 emulation mode
@@ -20,8 +22,8 @@ PIVIC is a device replacement for the MOS 6560 and 6561 VIC-I custom ICs used by
 ### Compatibility
 
 ### Rev 1.0 Erratas
-* CVBS resistor ladder DAC mapping to GPIO is reversed. Work around in firmware
-* Audio output circuit is not compatible VIC-20 audio circiut. Bodge workaround exists.
+* CVBS resistor ladder DAC mapping to GPIO is reversed. _Work around in firmware._
+* Audio output circuit is not compatible VIC-20 audio circiut. _Bodge workaround exists._
 
 ### Hardware Limitiations
 * Paddle support is missing
@@ -73,11 +75,33 @@ Even if the host PC can provide the current, the PIVIC diode will become very ho
 
 ### DVI
 > Rev 1.0 hardware has a design weakness where wrong installation of the FFC cable will short 5V to ground. Take care when connecting the FFC cable to both PIVIC and the DVI adapter board.
-The FFC cable MUST be installed with the silver cable pads facing DOWN in the sockets at both ends of the cable. 
+The FFC cable MUST be installed with the silver cable pads facing DOWN in the sockets at both ends of the cable.
+
+![FFC connecting to PIVIC with cable the wrong way](https://github.com/sodiumlb/pivic-docs/blob/main/docs/images/pivic_ffc_connect_bad.jpg)![FFC connecting to PIVIC with cable the right way](https://github.com/sodiumlb/pivic-docs/blob/main/docs/images/pivic_ffc_connect_good.jpg)
+
+![FFC connecting to PIVIC with cable the wrong way](https://github.com/sodiumlb/pivic-docs/blob/main/docs/images/dvi_ffc_connect_bad.jpg)![FFC connecting to PIVIC with cable the right way](https://github.com/sodiumlb/pivic-docs/blob/main/docs/images/dvi_ffc_connect_good.jpg)
+
+The FFC connector is of latch type. Before connecting the cable, flip the black plastic latch carefully to the open position before inserting the cable and closing the latch
+> Inserting nails or tools too far into the FFC socket to flip the latch open may bend or break contacts inside the connector. Ask me how I know...
+
+![FFC latch connector](https://github.com/sodiumlb/pivic-docs/blob/main/docs/images/pivic_ffc_latch.jpg)
 
 ### USB
 
 ### DVI VIC-20 Case Adapter
+The prototype 3D printed plastic case adapter can mount the DVI connector in either the cassette or user port of the a VIC-20 family computer.
+> Current prototype has insufficient edge to securely mount in all cases. Take care when disconnecting the external cable.
+
+1. Disassmeble the DVI connector PCB from the plastic adapter
+2. From the outside of the VIC-20 case, slide the plastic adapter's slit onto the edge connector in the chosen port.
+3. Adjust position to your liking
+4. Connect the FFC cable to the DVI adapter PCB now. It will not be easy later.
+5. From the inside of the VIC-20 case, insert the DVI adapter PCB into the plastic adapter, metal connector first
+6. Push the DVI adapter outwards in the plastic adapter till the screw holes line up
+![DVI case adapter assembly](https://github.com/sodiumlb/pivic-docs/blob/main/docs/images/dvi_adapter_assemble.jpg)
+
+7. Fix the DVI PCB to the plastic adapter with appropriate screws.
+> Warning! Using too long screws may damage the VIC-20 edge connector!
 
 ## Quirk Support
 The MOS 6560/6561 have interesting corner cases that need special handling to emulate. Here are particular quirks that have been replicated or rejected.
