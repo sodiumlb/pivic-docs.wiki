@@ -63,7 +63,7 @@ Configuration changes are made by accessing the PIVIC internal monitor program t
 ### Accessing the monitor program over USB
 During normal operation the USB port on PIVIC acts as a USB CDC serial device that can be interacted with using an appropriate terminal program.
 
-> ***Note*** Before connecting to USB, read the [https://github.com/sodiumlb/pivic-docs/wiki/PIVIC-User-Manual-for-Rev-1.0-Prototype-Hardware/_edit#power](section regarding power)
+> ***Note*** Before connecting to USB, read the [https://github.com/sodiumlb/pivic-docs/wiki/PIVIC-User-Manual-for-Rev-1.0-Prototype-Hardware#power](section regarding power)
 Due to the power challenge on Rev 1.0 hardware, it is recommended to power on the VIC-20 before connecting USB, and disconnecting USB before powering off the VIC-20.
 1. Connect PIVIC to a modern host computer with a USB-C cable _without_ pressing the BOOTSEL button.
 2. Identify the USB device that has been connected (OS specific)
