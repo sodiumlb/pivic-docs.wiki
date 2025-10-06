@@ -8,7 +8,7 @@
 ## PIVIC Device Overview
 PIVIC is a device replacement for the MOS 6560 and 6561 VIC-I custom ICs used by Commodore in the VIC-20 family of 8-bit computers. It aims to be a low production cost, drop-in replacement with some modern conveniences, in the size and shape of the DIP-40 original. PIVIC is part of the OCULA/PIVIC twins project that also targets the Tangerine Oric family of computers and with the OCULA replacement device for the Oric custom ULA.
 
-![PIVIC PCB with annotation](https://github.com/sodiumlb/pivic-docs/blob/main/docs/images/pivic_device_overview_annotated.jpg)
+![PIVIC PCB with annotation](https://github.com/sodiumlb/pivic-docs/blob/main/docs/images/pivic_device_overview_annotated_1_1.jpg)
 
 ### Feature Details
 * NTSC 6560 emulation mode
