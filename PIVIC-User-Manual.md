@@ -152,16 +152,16 @@ The prototype 3D printed plastic case adapter can mount the DVI connector in eit
 2. Disassmeble the DVI connector PCB and the adapter latch from the plastic adapter.
 3. From the outside of the VIC-20 case, slide the plastic adapter's slit onto the edge connector in the chosen port.
 4. Adjust position to your liking
-![DVI mount in case](https://github.com/sodiumlb/pivic-docs/blob/main/docs/images/dvi_adapter11_mount1.jpg)
+![DVI mount in case](https://github.com/sodiumlb/pivic-docs/blob/main/docs/images/dvi_adapter11_mount_1.jpg)
 5. Connect the FFC cable to the DVI adapter PCB now. It will not be easy later.
 6. From the inside of the VIC-20 case, insert the DVI adapter PCB into the plastic adapter, metal connector first.
-![DVI mount in case](https://github.com/sodiumlb/pivic-docs/blob/main/docs/images/dvi_adapter11_mount2.jpg)
+![DVI mount in case](https://github.com/sodiumlb/pivic-docs/blob/main/docs/images/dvi_adapter11_mount_2.jpg)
 7. Push the DVI adapter outwards in the plastic adapter till adapter tabs fill the PCB holes.
 8. Fix the DVI PCB to the plastic adapter with adapter latch. There are two latch positions to choose from.
 If the case opening is small enough that the PCB fixes the adapter in the case - choose the position away from the case. This gives the best securing against tilting of the PCB out of the adapter.
-![DVI adapter latch away](https://github.com/sodiumlb/pivic-docs/blob/main/docs/images/dvi_adapter11_mount3a.jpg)
+![DVI adapter latch away](https://github.com/sodiumlb/pivic-docs/blob/main/docs/images/dvi_adapter11_mount_3a.jpg)
 If the PCB slides under the case opening - choose the position nearest to the case. This fixes the adapter best to the case.
-![DVI adapter latch near](https://github.com/sodiumlb/pivic-docs/blob/main/docs/images/dvi_adapter11_mount3b.jpg)
+![DVI adapter latch near](https://github.com/sodiumlb/pivic-docs/blob/main/docs/images/dvi_adapter11_mount_3b.jpg)
 
 ## Quirk Support
 The MOS 6560/6561 have interesting corner cases that need special handling to emulate. Here are particular quirks that have been replicated or rejected.
