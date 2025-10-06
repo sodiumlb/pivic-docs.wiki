@@ -1,0 +1,168 @@
+# Before you proceed
+> This user manual is up to date for Rev 1.1 hardware and v0.1.0 firmware.
+
+> Read and understand this User Manual before attempting to install PIVIC
+
+> The manual describes using PIVIC with VIC-20 computers only. 
+
+## PIVIC Device Overview
+PIVIC is a device replacement for the MOS 6560 and 6561 VIC-I custom ICs used by Commodore in the VIC-20 family of 8-bit computers. It aims to be a low production cost, drop-in replacement with some modern conveniences, in the size and shape of the DIP-40 original. PIVIC is part of the OCULA/PIVIC twins project that also targets the Tangerine Oric family of computers and with the OCULA replacement device for the Oric custom ULA.
+
+![PIVIC PCB with annotation](https://github.com/sodiumlb/pivic-docs/blob/main/docs/images/pivic_device_overview_annotated.jpg)
+
+### Feature Details
+* NTSC 6560 emulation mode
+* PAL 6561 emulation mode
+* CVBS composite analogue video ouput
+* Simultanious DVI digital video output (640x480 @ 75Hz)
+* Mono analogue audio output
+* Paddle input support
+* Light pen input support
+
+### Compatibility
+* VIC-20s with S-Video mods may not have expected video output. PIVIC outputs video only on the Luma signal. Connect S-Video Luma to CVBS input to use CVBS instead.
+
+### Hardware revisions
+
+#### Rev 1.0
+Initial prototype version
+
+##### Rev 1.0 Erratas
+* CVBS resistor ladder DAC mapping to GPIO is reversed. _Fixed in Rev 1.1_ 
+* Audio output circuit is not compatible VIC-20 audio circiut. _Fixed in Rev 1.1_
+* Wrongly inserted FFC cable would short 5V to GND. _Fixed in Rev 1.1_
+
+#### Rev 1.1
+Fix for Rev 1.0 erratas, add paddle, light pen and second clock output support. Switch to lower cost 2MB flash device.
+Rev 1.1b is an updated PCB layout for production optimisations.
+
+### Current Hardware Limitiations
+* CVBS output is directly synthesized on the Luma pin. Chroma is not connected.
+
+### Current Firmware Limitiations
+* DVI output is limited to 640x480 at ca 75Hz.
+* DVI colour space is limted RGB332
+* DVI output is in-synch with CVBS output (tearing and stutter)
+
+## PIVIC Firmware Update
+> In-device firmware upgrade has not been implemented yet. Normal "Pico style" upgrade is used untill that eventually has been implemented.
+
+PIVIC Firmware is provided as a .UF2 file. No special tools or software are needed to update the PIVIC Firmware - connect PIVIC to a computer via USB, and drag the .UF2 file to the PIVIC USB storage device that appears:
+1. Remove PIVIC from the VIC-20
+2. Connect the USB-C cable to the computer first
+3. Hold down the PIVIC BOOTSEL button (there is only one button)
+4. Connect PIVIC to the USB-C cable
+5. Release the PIVIC Firmware button
+6. PIVIC shows as a USB storage device on the computer. Mount it with your operating system if necessary.
+7. On the computer, copy the .UF2 file to the mounted storage device
+Wait until the drive becomes disconnected from the computer, or 10 seconds
+8. Disconnect the cable, re-install PIVIC in the VIC-20
+
+> **Note** User Files cannot be installed through the virtual USB storage device, it is only for Firmware update. 
+
+Project released firmwares can be downloaded from [https://github.com/sodiumlb/ocula-pivic-firmware/releases](https://github.com/sodiumlb/ocula-pivic-firmware/releases)
+> Firmware project may not be public yet
+
+## Configuration
+> In-device configuration has not been implemented yet. 
+
+Configuration changes are made by accessing the PIVIC internal monitor program through USB from a host computer. 
+
+### Accessing the monitor program over USB
+During normal operation the USB port on PIVIC acts as a USB CDC serial device that can be interacted with using an appropriate terminal program.
+
+> ***Note*** Before connecting to USB, read the [section regarding power](https://github.com/sodiumlb/pivic-docs/wiki/PIVIC-User-Manual#power)
+Due to the power challenge on Rev 1.0 hardware, it is recommended to power on the VIC-20 before connecting USB, and disconnecting USB before powering off the VIC-20.
+1. Connect PIVIC to a modern host computer with a USB-C cable _without_ pressing the BOOTSEL button.
+2. Identify the USB device that has been connected (OS specific)
+3. Open your terminal program of choice. E.g. from commandline
+* Linux: minicom -D /dev/ttyACM0
+* MacOS: screen /dev/cu.usbmodem1
+* WebSerial: [WebSerial Terminal program](https://googlechromelabs.github.io/serial-terminal/) (Requires browser with WebSerial support, like Chrome or Edge)
+
+### Monitor Commands
+The PIVIC monitor program has the following working commands.
+```
+HELP (command)      - This help or expanded help for command or rom.
+HELP ABOUT|SYSTEM   - About includes credits. System for general usage.
+STATUS              - Show hardware status.
+SET (attr) (value)  - Change or show settings.
+REBOOT              - Cold start. Load and start selected boot ROM.
+0000 (00 00 ...)    - Read or write memory.
+````
+The SET command allows peristent configuration of PIVIC.
+```
+SET SPLASH (0|1)    - Disable or enable splash screen.
+SET SPLASH enables or disables splash screen shown before the computer
+clears the screen memory at boot
+ 0 - disable splash screen
+ 1 - enable spash screen
+
+SET DVI (0|1|2)     - Query or set display type for DVI output.
+SET DVI selects the display type for DVI output.
+  0 - 640x480 @ 60Hz <Currently ca 75Hz>
+  1 - 720x480 @ 60Hz <Not implemented>
+  2 - 720x576 @ 50Hz <Not implemented>
+SET MODE (0|1|2|3)  - Query or set VIC mode (PIVIC only)
+SET MODE selects the type of VIC emulation(PIVIC only)
+  0 - VIC 6560 NTSC 60Hz
+  1 - VIC 6561 PAL 50Hz
+  2 - VIC 6560 NTSC 60Hz test screen
+  3 - VIC 6561 PAL 50Hz test screen
+```
+
+## Installation
+
+### Power
+The Rev 1.1 hardware can be powered with +5V from both the VCC pin (from the motherboard) and over USB from a host. This is needed for operation when installed in a computer and for updating firmware when PIVIC is out of circuit. 
+Two diodes ensures power can only flow into PIVIC, thus it is not possible to power the VIC-20 over USB, nor power USB from the VIC-20. 
+> ***Experts only*** Do not attept this if uncertain. Solder bridge pads SW1 and SW2 on the underside of OCULA bypass the protection diodes. Connecting both bridges creates direct connection between Oric and USB power.
+
+
+### VIC-I Socket
+It is highly highly recommended to mount PIVIC in a socket and not to solder it to the computer motherboard. The Rev 1.1 hardware is using turned pins to replicate the legs of of the original DIP-40 IC package. This is considered the best widely available option, but it is still a compromise and care should be taken when choosing how to mate PIVIC with the VIC-20.
+
+Turned pins are thicker than normal IC legs and will bend the leaves on single and dual leaf sockets. They may no longer work properly or at all with normal legged ICs. It may work fine with PIVIC, but directly mounting PIVIC in single or dual leaf sockets is not recommended because of the trouble it may cause later.
+
+* For new builds or restaurations where permanent use of PIVIC is expected, round hole sockets is the best option.
+* For existing leaf based socket systems, or for situations where frequent insertion and removal of PIVIC is expected, it is recommeded to use an extra (single or dual) leaf socket as adapter between PIVIC and the motherboard socket. This basically gives PIVIC thinner legs that are easier to insert/remove and are much more gentle on the motherboard socket.
+> The additional socket will also increase the chances of bad connections and the thinner legs are more prone to bending.
+
+***Do not use excessive force when mounting PIVIC in any socket! If all pins are not in the socket gaps, the socket pins may be permanently damaged*** If PIVIC doesn't mount easily, stop and use a pin header or similar width tool to open the socket recepticals for PIVIC to better fit. 
+
+### DVI
+The FFC cable MUST be installed with the silver cable pads facing DOWN in the sockets at both ends of the cable.
+
+![FFC connecting to PIVIC with cable the wrong way](https://github.com/sodiumlb/pivic-docs/blob/main/docs/images/pivic_ffc_connect_bad.jpg)![FFC connecting to PIVIC with cable the right way](https://github.com/sodiumlb/pivic-docs/blob/main/docs/images/pivic_ffc_connect_good.jpg)
+
+![FFC connecting to PIVIC with cable the wrong way](https://github.com/sodiumlb/pivic-docs/blob/main/docs/images/dvi_ffc_connect_bad.jpg)![FFC connecting to PIVIC with cable the right way](https://github.com/sodiumlb/pivic-docs/blob/main/docs/images/dvi_ffc_connect_good.jpg)
+
+The FFC connector is of latch type. Before connecting the cable, flip the black plastic latch carefully to the open position before inserting the cable and closing the latch
+> Inserting nails or tools too far into the FFC socket to flip the latch open may bend or break contacts inside the connector. Ask me how I know...
+
+![FFC latch connector](https://github.com/sodiumlb/pivic-docs/blob/main/docs/images/pivic_ffc_latch.jpg)
+
+### USB
+
+### DVI VIC-20 Case Adapter
+The prototype 3D printed plastic case adapter can mount the DVI connector in either the cassette or user port of the a VIC-20 family computer.
+
+1. Remove the transport protection plate from the adapter.
+![DVI transport plate remove](https://github.com/sodiumlb/pivic-docs/blob/main/docs/images/dvi_adapter11_transport_remove.jpg)
+2. Disassmeble the DVI connector PCB and the adapter latch from the plastic adapter.
+3. From the outside of the VIC-20 case, slide the plastic adapter's slit onto the edge connector in the chosen port.
+4. Adjust position to your liking
+![DVI mount in case](https://github.com/sodiumlb/pivic-docs/blob/main/docs/images/dvi_adapter11_mount1.jpg)
+5. Connect the FFC cable to the DVI adapter PCB now. It will not be easy later.
+6. From the inside of the VIC-20 case, insert the DVI adapter PCB into the plastic adapter, metal connector first.
+![DVI mount in case](https://github.com/sodiumlb/pivic-docs/blob/main/docs/images/dvi_adapter11_mount2.jpg)
+7. Push the DVI adapter outwards in the plastic adapter till adapter tabs fill the PCB holes.
+8. Fix the DVI PCB to the plastic adapter with adapter latch. There are two latch positions to choose from.
+If the case opening is small enough that the PCB fixes the adapter in the case - choose the position away from the case. This gives the best securing against tilting of the PCB out of the adapter.
+![DVI adapter latch away](https://github.com/sodiumlb/pivic-docs/blob/main/docs/images/dvi_adapter11_mount3a.jpg)
+If the PCB slides under the case opening - choose the position nearest to the case. This fixes the adapter best to the case.
+![DVI adapter latch near](https://github.com/sodiumlb/pivic-docs/blob/main/docs/images/dvi_adapter11_mount3b.jpg)
+
+## Quirk Support
+The MOS 6560/6561 have interesting corner cases that need special handling to emulate. Here are particular quirks that have been replicated or rejected.
+
