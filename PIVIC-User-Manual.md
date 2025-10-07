@@ -20,7 +20,7 @@ PIVIC is a device replacement for the MOS 6560 and 6561 VIC-I custom ICs used by
 * Light pen input support
 
 ### Compatibility
-* VIC-20s with S-Video mods may not have expected video output. PIVIC outputs video only on the Luma signal. Connect S-Video Luma to CVBS input to use CVBS instead.
+* VIC-20s with S-Video mods may not look correct when connected to S-Video display inputs. The display side will likely need to have the S-Video signal connection moved to CVBS input on the display to display correctly. This is because PIVIC outputs CVBS video directly on the Luma signal and no signal on chroma.
 
 ### Hardware revisions
 
@@ -113,11 +113,19 @@ SET MODE selects the type of VIC emulation(PIVIC only)
 
 ## Installation
 
+PIVIC installs as a replacement of the 6560 or 6561 VIC chip in a computer system like the VIC-20. If the original chip is soldered, it will need be desoldered to be replaced. It is recommeded adding a socket to the motherboard to avoid future soldering work to change VIC chips.
+> Testers: We don't recommend desoldering working VIC chips for the purpose of testing PIVIC. 
+
+Note the orientation of the original VIC chip and the end with an indendtation/notch. PIVIC must be oriented such that the USB-C connector is on the same end as the original chip indent. This picture is an example mounting in a PAL VIC-20 CR.
+
+![PIVIC mounted in VIC-20 CR](https://github.com/sodiumlb/pivic-docs/blob/main/docs/images/pivic_mounted_in_system.jpg)
+
+If the RF shield around the video circuit is in place, it is recommeded to leave the shield lid off to allow the FFC cable to route over the edge of the can and avoid the chance of shorting against the pins of PIVIC when multiple sockets are used.
+
 ### Power
 The Rev 1.1 hardware can be powered with +5V from both the VCC pin (from the motherboard) and over USB from a host. This is needed for operation when installed in a computer and for updating firmware when PIVIC is out of circuit. 
 Two diodes ensures power can only flow into PIVIC, thus it is not possible to power the VIC-20 over USB, nor power USB from the VIC-20. 
 > ***Experts only*** Do not attept this if uncertain. Solder bridge pads SW1 and SW2 on the underside of OCULA bypass the protection diodes. Connecting both bridges creates direct connection between Oric and USB power.
-
 
 ### VIC-I Socket
 It is highly highly recommended to mount PIVIC in a socket and not to solder it to the computer motherboard. The Rev 1.1 hardware is using turned pins to replicate the legs of of the original DIP-40 IC package. This is considered the best widely available option, but it is still a compromise and care should be taken when choosing how to mate PIVIC with the VIC-20.
