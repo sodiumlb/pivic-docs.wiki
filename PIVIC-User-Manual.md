@@ -125,7 +125,7 @@ If the RF shield around the video circuit is in place, it is recommeded to leave
 ### Power
 The Rev 1.1 hardware can be powered with +5V from both the VCC pin (from the motherboard) and over USB from a host. This is needed for operation when installed in a computer and for updating firmware when PIVIC is out of circuit. 
 Two diodes ensures power can only flow into PIVIC, thus it is not possible to power the VIC-20 over USB, nor power USB from the VIC-20. 
-> ***Experts only*** Do not attept this if uncertain. Solder bridge pads SW1 and SW2 on the underside of OCULA bypass the protection diodes. Connecting both bridges creates direct connection between Oric and USB power.
+> ***Experts only*** Do not attept this if uncertain. Solder bridge pads SW1 and SW2 on the underside of PIVIC bypass the protection diodes. Connecting both bridges creates direct connection between VIC-20 and USB power.
 
 ### VIC-I Socket
 It is highly highly recommended to mount PIVIC in a socket and not to solder it to the computer motherboard. The Rev 1.1 hardware is using turned pins to replicate the legs of of the original DIP-40 IC package. This is considered the best widely available option, but it is still a compromise and care should be taken when choosing how to mate PIVIC with the VIC-20.
