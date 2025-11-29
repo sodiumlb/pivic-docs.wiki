@@ -47,21 +47,21 @@ Rev 1.1b is an updated PCB layout for production optimisations.
 ## PIVIC Firmware Update
 > In-device firmware upgrade has not been implemented yet. Normal "Pico style" upgrade is used untill that eventually has been implemented.
 
-PIVIC Firmware is provided as a .UF2 file. No special tools or software are needed to update the PIVIC Firmware - connect PIVIC to a computer via USB, and drag the .UF2 file to the PIVIC USB storage device that appears:
+PIVIC Firmware is provided as a single .UF2 file. No special tools or software are needed to update the PIVIC Firmware - connect PIVIC to a computer via USB, and drag the .UF2 file to the PIVIC USB storage device that appears:
 1. Remove PIVIC from the VIC-20
 2. Connect the USB-C cable to the computer first
 3. Hold down the PIVIC BOOTSEL button (there is only one button)
 4. Connect PIVIC to the USB-C cable
 5. Release the PIVIC Firmware button
 6. PIVIC shows as a USB storage device on the computer. Mount it with your operating system if necessary.
-7. On the computer, copy the .UF2 file to the mounted storage device
+7. On the computer, copy the .UF2 file named "pivic_<version>.uf2" to the mounted storage device
 Wait until the drive becomes disconnected from the computer, or 10 seconds
 8. Disconnect the cable, re-install PIVIC in the VIC-20
 
 > **Note** User Files cannot be installed through the virtual USB storage device, it is only for Firmware update. 
 
 Project released firmwares can be downloaded from [https://github.com/sodiumlb/ocula-pivic-firmware/releases](https://github.com/sodiumlb/ocula-pivic-firmware/releases)
-> Firmware project may not be public yet
+> **Note** Project publish .UF2 files for both PIVIC and OCULA in the same releases. Only the .UF2 file named "pivic_<version>.uf2" is for PIVIC.
 
 ## Configuration
 > In-device configuration has not been implemented yet. 
