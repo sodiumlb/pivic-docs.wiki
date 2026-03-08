@@ -1,5 +1,5 @@
 # Before you proceed
-> This user manual is up to date for Rev 1.1 hardware and v0.1.0 firmware.
+> This user manual is up to date for Rev 1.2 hardware and v0.1.3 firmware.
 
 > Read and understand this User Manual before attempting to install PIVIC
 
@@ -14,13 +14,13 @@ PIVIC is a device replacement for the MOS 6560 and 6561 VIC-I custom ICs used by
 * NTSC 6560 emulation mode
 * PAL 6561 emulation mode
 * CVBS composite analogue video ouput
-* Simultanious DVI digital video output (640x480 @ 75Hz)
+* Simultanious DVI digital video output (multiple DVI display modes)
 * Mono analogue audio output
 * Paddle input support
 * Light pen input support
 
 ### Compatibility
-* VIC-20s with S-Video mods may not look correct when connected to S-Video display inputs. The display side will likely need to have the S-Video signal connection moved to CVBS input on the display to display correctly. This is because PIVIC outputs CVBS video directly on the Luma signal and no signal on chroma.
+* VIC-20s with S-Video mods may not look correct when connected to S-Video display inputs when PIVIC CVBS output is in direct synthesis mode. Starting with Rev 1.2 hardware, separate luma and chroma DAC output is also supported but has to be enabled in the configuration. 
 
 ### Hardware revisions
 
@@ -36,13 +36,22 @@ Initial prototype version
 Fix for Rev 1.0 erratas, add paddle, light pen and second clock output support. Switch to lower cost 2MB flash device.
 Rev 1.1b is an updated PCB layout for production optimisations.
 
+##### Rev 1.1 Erratas
+* **DO NOT USE PADDLES WITH Rev 1.1 BOARDS** Paddle input voltage protection diodes missing current limiters - low ohm paddles may cause high currents. _Fixed in Rev 1.2_
+
+#### Rev 1.2
+Fix for Rev 1.1 erratas. Removed unused colour RAM data bits GPIO pins, added 2 bit chroma resistor ladder DAC and , changed video buffer to filtered video buffer devices. Firmware starting with v0.1.2 includes detection logic to identify and support both Rev 1.1 and Rev 1.2 hardware. FFC cable connector moved further in on PCB to make it easier to connect cable in-circuit. Simple 1st order RC PWM audio filter added.
+
+##### Rev 1.2 Erratas
+* Chroma DAC bits assigned "wrong side" of luma DAC thus could not work according to original plan. Worked around in PIO SW, giving increased luma precisin as a 5+2 DAC instead of the original 3+2 design. "Sync" DAC bit from orignal plan is unused. _Work-around in FW v0.1.2_
+
 ### Current Hardware Limitiations
-* CVBS output is directly synthesized on the Luma pin. Chroma is not connected.
+* Colour RAM data bits are not connected. PIVIC keeps a shadow copy internally from the CPU writes.
 
 ### Current Firmware Limitiations
-* DVI output is limited to 640x480 at ca 75Hz.
 * DVI colour space is limted RGB332
-* DVI output is in-synch with CVBS output (tearing and stutter)
+* DVI output is not in-synch with CVBS output (tearing and stutter)
+* Phi output not used by VIC-20 is not driven
 
 ## PIVIC Firmware Update
 > In-device firmware upgrade has not been implemented yet. Normal "Pico style" upgrade is used untill that eventually has been implemented.
@@ -88,6 +97,10 @@ HELP ABOUT|SYSTEM   - About includes credits. System for general usage.
 STATUS              - Show hardware status.
 SET (attr) (value)  - Change or show settings.
 REBOOT              - Cold start. Load and start selected boot ROM.
+LOAD (name)         - Load CVBS palette
+SAVE (name)         - Save CVBS palette and make default for current mode
+COLOUR|COLOR (n)    - Select CVBS colour from current palette for tuning
+TUNE (+|-)(h|s|b)   - Tune selected colour hue, saturation, brightness
 0000 (00 00 ...)    - Read or write memory.
 ````
 The SET command allows peristent configuration of PIVIC.
@@ -98,17 +111,17 @@ clears the screen memory at boot
  0 - disable splash screen
  1 - enable spash screen
 
-SET DVI (0|1|2)     - Query or set display type for DVI output.
-SET DVI selects the display type for DVI output.
-  0 - 640x480 @ 60Hz <Currently ca 75Hz>
-  1 - 720x480 @ 60Hz <Not implemented>
-  2 - 720x576 @ 50Hz <Not implemented>
+SET DVI (n) - Query or set display type for DVI output.
+SET DVI selects the display mode for DVI output.
+  See command output for available modes (VIC emulation mode dependent)
+  
 SET MODE (0|1|2|3)  - Query or set VIC mode (PIVIC only)
 SET MODE selects the type of VIC emulation(PIVIC only)
-  0 - VIC 6560 NTSC 60Hz
-  1 - VIC 6561 PAL 50Hz
-  2 - VIC 6560 NTSC 60Hz test screen
-  3 - VIC 6561 PAL 50Hz test screen
+  0 - VIC 6560 NTSC/60 CVBS on Luma
+  1 - VIC 6561 PAL/50 CVBS on Luma
+  2 - VIC 6560 NTSC/60 S-VIDEO
+  3 - VIC 6561 PAL/50 S-VIDEO
+  (test modes omitted)
 ```
 
 ## Installation
@@ -128,12 +141,13 @@ Two diodes ensures power can only flow into PIVIC, thus it is not possible to po
 > ***Experts only*** Do not attept this if uncertain. Solder bridge pads SW1 and SW2 on the underside of PIVIC bypass the protection diodes. Connecting both bridges creates direct connection between VIC-20 and USB power.
 
 ### VIC-I Socket
-It is highly highly recommended to mount PIVIC in a socket and not to solder it to the computer motherboard. The Rev 1.1 hardware is using turned pins to replicate the legs of of the original DIP-40 IC package. This is considered the best widely available option, but it is still a compromise and care should be taken when choosing how to mate PIVIC with the VIC-20.
+It is highly highly recommended to mount PIVIC in a socket and not to solder it to the computer motherboard. Test devices have been using turned pins to replicate the legs of of the original DIP-40 IC package. All options are compromises and care should be taken when choosing how to mate PIVIC with the VIC-20.
 
 Turned pins are thicker than normal IC legs and will bend the leaves on single and dual leaf sockets. They may no longer work properly or at all with normal legged ICs. It may work fine with PIVIC, but directly mounting PIVIC in single or dual leaf sockets is not recommended because of the trouble it may cause later.
 
-* For new builds or restaurations where permanent use of PIVIC is expected, round hole sockets is the best option.
-* For existing leaf based socket systems, or for situations where frequent insertion and removal of PIVIC is expected, it is recommeded to use an extra (single or dual) leaf socket as adapter between PIVIC and the motherboard socket. This basically gives PIVIC thinner legs that are easier to insert/remove and are much more gentle on the motherboard socket.
+For low-cost IC-like flat pins, using parts of long pinned "stacking" headers has shown success and is the new recommended approach for replacement into existing leaf based sockets and low profile applications.
+
+If PIVIC has turned pins it is recommeded to use an extra (single or dual) leaf socket as adapter between PIVIC and the motherboard socket. This basically gives PIVIC thinner legs that are easier to insert/remove and are much more gentle on the motherboard socket.
 > The additional socket will also increase the chances of bad connections and the thinner legs are more prone to bending.
 
 ***Do not use excessive force when mounting PIVIC in any socket! If all pins are not in the socket gaps, the socket pins may be permanently damaged*** If PIVIC doesn't mount easily, stop and use a pin header or similar width tool to open the socket recepticals for PIVIC to better fit. 
