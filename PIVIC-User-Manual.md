@@ -1,5 +1,5 @@
 # Before you proceed
-> This user manual is up to date for Rev 1.2 hardware and v0.1.3 firmware.
+> This user manual is up to date for Rev 1.2 hardware and v0.1.4 firmware.
 
 > Read and understand this User Manual before attempting to install PIVIC
 
@@ -16,6 +16,7 @@ PIVIC is a device replacement for the MOS 6560 and 6561 VIC-I custom ICs used by
 * CVBS composite analogue video ouput
 * Simultanious DVI digital video output (multiple DVI display modes)
 * Mono analogue audio output
+* Experimental digital audio over DVI
 * Paddle input support
 * Light pen input support
 
@@ -102,6 +103,8 @@ SAVE (name)         - Save CVBS palette and make default for current mode
 COLOUR|COLOR (n)    - Select CVBS colour from current palette for tuning
 TUNE (+|-)(h|s|b)   - Tune selected colour hue, saturation, brightness
 0000 (00 00 ...)    - Read or write memory.
+MODELINE ()()()..   - Test alternative DVI modes.
+TEST                - Test input pins on device
 ````
 The SET command allows peristent configuration of PIVIC.
 ```
@@ -109,16 +112,22 @@ SET SPLASH (0|1)    - Disable or enable splash screen.
 SET SPLASH enables or disables splash screen shown before the computer
 clears the screen memory at boot
  0 - disable splash screen
- 1 - enable spash screen
+ 1 - enable spash screen (Default)
 
-SET DVI (n) - Query or set display type for DVI output.
+SET DVI (n)         - Query or set display type for DVI output.
 SET DVI selects the display mode for DVI output.
   See command output for available modes (VIC emulation mode dependent)
+
+SET AUDIO (0|1)     - Disable or enable digital audio over DVI 
+ 0 - disable digital audio (Default)
+ 1 - enable digital audio
+
+SET BIAS (n)        - Adjust the DC bias on the analogue audio. (Default 80)
   
 SET MODE (0|1|2|3)  - Query or set VIC mode (PIVIC only)
 SET MODE selects the type of VIC emulation(PIVIC only)
   0 - VIC 6560 NTSC/60 CVBS on Luma
-  1 - VIC 6561 PAL/50 CVBS on Luma
+  1 - VIC 6561 PAL/50 CVBS on Luma (Default)
   2 - VIC 6560 NTSC/60 S-VIDEO
   3 - VIC 6561 PAL/50 S-VIDEO
   (test modes omitted)
@@ -185,6 +194,52 @@ If the case opening is small enough that the PCB fixes the adapter in the case -
 If the PCB slides under the case opening - choose the position nearest to the case. This fixes the adapter best to the case.
 ![DVI adapter latch near](https://github.com/sodiumlb/pivic-docs/blob/main/docs/images/dvi_adapter11_mount_3b.jpg)
 
+## Analogue video palette tuning
+The palette of the analogue CVBS and S-Video palettes are tunable and configurable per mode busing the COLOUR|COLOR, TUNE, LOAD and SAVE monitor commands. 
+
+COLOUR|COLOR selects a single palette entry for tuning with the TUNE command. Use 0-15 to select each of the 16 colours, or 16 for burst (global chroma).
+
+TUNE adjusts hue (phase), saturation (chroma) and brightness (luma) for the current selected colour with the COLOUR command. Only one parameter can be tuned per command.
+
+ `+h`/`-h` adjust hue 1 step
+
+ `+s`/`-s` adjust saturation 1 step
+
+ `+b`/`-b` adjust brightness 1 step
+
+Note when tuning burst the adjustments have opposite effect on the parameters.
+Note that S-Video saturation is limited and coarser, two steps are needed per change.
+
+LOAD a named palette previously stored with SAVE\ and make it the active palette (but not default). Palettes are uniqe per mode
+To load the internal default palette: - 
+
+  `LOAD -`
+
+To load a palette from a different mode, prefix with full mode path: /<mode_num>/name. E.g. to load an NTSC CVBS palette named 'muted' when in SVIDEO mode: 
+
+  `LOAD /0/muted`
+
+SAVE a named palette for the current mode and make it the default palette for this mode. Palettes are unique per mode.
+
+### Examples - Adjusting Over-saturated S-Video
+Using an S-Video mode may show over-saturated colours. Instead of modifying each colour individually, and because the saturation is expresed as the relative difference between the burst amplitude and the colour amplitude, this can be addressed by increasing the saturation of the burst instead of decreasing each colour's saturation.
+```
+colour 16
+tune +s
+tune +s
+save muted
+```
+This selects the burst palette entry, boosts the chroma amplitude by 2, and saves it as the default palette for this mode with the name "muted".
+Since the display saturation is using the burst amplitude as reference, this will reduce the overall saturation for the palette.
+
+### Example - Adjusting one colour brightness
+This example shows increasing the brightness of colour 1 - white, by two notches.
+```
+colour 1
+tune +b
+tune +b
+save my_new_palette
+```
 ## Quirk Support
 The MOS 6560/6561 have interesting corner cases that need special handling to emulate. Here are particular quirks that have been replicated or rejected.
 
